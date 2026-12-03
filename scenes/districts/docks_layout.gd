@@ -173,7 +173,6 @@ func _tag(text: String, at: Vector3, yaw: float, color: Color, size: float) -> L
 	label.modulate = color
 	label.shaded = true
 	label.double_sided = false
-	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	label.position = at
 	# Deterministic slant from the text itself: hand-sprayed, never level.
 	label.rotation = Vector3(0.0, yaw, float(text.length() % 5 - 2) * 0.04)

@@ -6,6 +6,8 @@ shader_type canvas_item;
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
 uniform bool scanlines = false;
+// 15-bit colour with ordered dither; off gives a clean image.
+uniform bool retro = false;
 // Levels per channel; 32 is the PS1's 5 bits.
 uniform float color_levels : hint_range(4.0, 64.0) = 32.0;
 uniform float dither_strength : hint_range(0.0, 2.0) = 1.0;
@@ -34,9 +36,11 @@ void fragment() {
 	vec2 away = SCREEN_UV - 0.5;
 	color *= 1.0 - vignette * dot(away, away) * 2.0;
 
-	ivec2 cell = ivec2(FRAGCOORD.xy) % 4;
-	float threshold = (BAYER[cell.y * 4 + cell.x] + 0.5) / 16.0 - 0.5;
-	color = floor(color * color_levels + 0.5 + threshold * dither_strength) / color_levels;
+	if (retro) {
+		ivec2 cell = ivec2(FRAGCOORD.xy) % 4;
+		float threshold = (BAYER[cell.y * 4 + cell.x] + 0.5) / 16.0 - 0.5;
+		color = floor(color * color_levels + 0.5 + threshold * dither_strength) / color_levels;
+	}
 
 	if (scanlines && (int(FRAGCOORD.y) % 2 == 1)) {
 		color *= 0.82;

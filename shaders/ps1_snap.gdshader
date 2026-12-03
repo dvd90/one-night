@@ -14,7 +14,7 @@ uniform bool affine_enabled = true;
 uniform bool flat_shading = true;
 
 uniform vec4 albedo_color : source_color = vec4(1.0);
-uniform sampler2D albedo_texture : source_color, filter_nearest, hint_default_white;
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap_anisotropic, hint_default_white;
 // Texture tiling (world-scale surfaces set this high, characters keep 1).
 uniform vec2 uv_scale = vec2(1.0, 1.0);
 

@@ -27,9 +27,9 @@ const PS1_MATERIALS: Array[ShaderMaterial] = [
 ## lands (M6); `camera/screenshake` is consumed by the camera rig (M1+).
 # reason: settings values are heterogeneous (bool/float), so Variant values.
 const DEFAULTS: Dictionary[StringName, Variant] = {
-	&"ps1/vertex_snap": true,
+	&"ps1/vertex_snap": false,
 	&"ps1/snap_resolution": 160.0,
-	&"ps1/affine_mapping": true,
+	&"ps1/affine_mapping": false,
 	&"ps1/scanlines": false,
 	&"camera/screenshake": true,
 }

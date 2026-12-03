@@ -20,6 +20,8 @@ func _ready() -> void:
 
 func _apply() -> void:
 	_material.set_shader_parameter(&"scanlines", bool(Config.get_setting(&"ps1/scanlines")))
+	# The PS1 jitter toggle also brings back the dithered 15-bit output.
+	_material.set_shader_parameter(&"retro", bool(Config.get_setting(&"ps1/vertex_snap")))
 
 
 func _on_setting_changed(_key: StringName, _value: Variant) -> void:
