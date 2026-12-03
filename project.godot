@@ -30,6 +30,10 @@ Game="*res://autoload/game.gd"
 
 gdscript/warnings/untyped_declaration=1
 
+[gui]
+
+theme/custom_font="res://assets/fonts/hud_font.tres"
+
 [display]
 
 ; PS1 pipeline: render at a small base resolution and upscale with nearest

@@ -14,6 +14,12 @@ const ASPHALT := preload("res://assets/materials/ps1_asphalt_material.tres")
 
 const CONTAINER := Vector3(6.0, 2.6, 2.4)
 const LAMP_COLOR := Color(1.0, 0.62, 0.3)
+const TAG_FONT := preload("res://assets/fonts/tag_font.tres")
+const NEON_CYAN := Color(0.3, 0.95, 1.0)
+const NEON_PINK := Color(1.0, 0.25, 0.6)
+const SPRAY_WHITE := Color(0.9, 0.9, 0.85)
+const SPRAY_YELLOW := Color(0.95, 0.8, 0.2)
+const SPRAY_RED := Color(0.85, 0.15, 0.15)
 
 ## Fight zones, south to north. `enter_z`: the player crossing north of this
 ## line starts the zone. `spawns`: where its waves appear.
@@ -63,6 +69,17 @@ func _ready() -> void:
 		_block(corner, Vector3(1.4, 1.4, 1.4), CRATE)
 	_lamp(Vector3(-12, 0, -76))
 	_lamp(Vector3(12, 0, -88))
+	# Graffiti: the Rats mark their turf, somebody already knows you're coming.
+	_tag("WHARF RATS", Vector3(-12, 1.5, -19.27), 0.0, SPRAY_YELLOW, 1.0)
+	_tag("STRAYS GO HOME", Vector3(12, 1.4, -19.27), 0.0, SPRAY_RED, 0.8)
+	_tag("RATS RUN THE DOCKS", Vector3(-7.97, 1.5, -34), PI * 0.5, SPRAY_WHITE, 0.9)
+	_tag("NO WAY OUT", Vector3(7.97, 1.6, -44), -PI * 0.5, SPRAY_RED, 1.1)
+	_tag("KING", Vector3(-7.97, 4.0, -52), PI * 0.5, SPRAY_YELLOW, 1.6)
+	_tag("DEAD END", Vector3(17.97, 1.5, -80), -PI * 0.5, SPRAY_WHITE, 1.0)
+	_tag("LONG LIVE THE KING", Vector3(-17.97, 1.5, -86), PI * 0.5, SPRAY_YELLOW, 1.0)
+	# Neon: the only clean light on the waterfront.
+	_neon("PIER 9", Vector3(-12, 3.4, -61.97), NEON_CYAN)
+	_neon("BAIT + ICE", Vector3(12, 3.4, -61.97), NEON_PINK)
 
 
 func zone_count() -> int:
@@ -139,6 +156,42 @@ func _lamp(at: Vector3) -> void:
 	var light := OmniLight3D.new()
 	light.position = at + Vector3.UP * 4.2
 	light.light_color = LAMP_COLOR
-	light.light_energy = 3.0
+	light.light_energy = 8.0
+	light.omni_range = 16.0
+	light.omni_attenuation = 0.5
+	add_child(light)
+
+
+## Spray-painted text on a wall. `yaw` turns it to face out from the wall.
+func _tag(text: String, at: Vector3, yaw: float, color: Color, size: float) -> Label3D:
+	var label := Label3D.new()
+	label.text = text
+	label.font = TAG_FONT
+	label.font_size = 96
+	label.outline_size = 0
+	label.pixel_size = 0.008 * size
+	label.modulate = color
+	label.shaded = true
+	label.double_sided = false
+	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	label.position = at
+	# Deterministic slant from the text itself: hand-sprayed, never level.
+	label.rotation = Vector3(0.0, yaw, float(text.length() % 5 - 2) * 0.04)
+	add_child(label)
+	return label
+
+
+## A lit sign: unshaded text plus a coloured light spilling onto the ground.
+func _neon(text: String, at: Vector3, color: Color) -> void:
+	var label := _tag(text, at, 0.0, color, 1.2)
+	label.shaded = false
+	label.rotation.z = 0.0
+	label.outline_size = 10
+	label.outline_modulate = Color(color, 0.25)
+	var light := OmniLight3D.new()
+	light.position = at + Vector3(0.0, -0.5, 2.0)
+	light.light_color = color
+	light.light_energy = 6.0
 	light.omni_range = 12.0
+	light.omni_attenuation = 0.6
 	add_child(light)

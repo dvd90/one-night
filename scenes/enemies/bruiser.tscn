@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/fodder.gd" id="1_fodder"]
 [ext_resource type="Resource" path="res://data/enemies/dock_bruiser.tres" id="2_data"]
 [ext_resource type="Resource" path="res://data/moves/bruiser_swing.tres" id="3_swing"]
-[ext_resource type="Material" path="res://assets/materials/ps1_crimson_material.tres" id="4_crimson"]
+[ext_resource type="Material" path="res://assets/materials/ps1_base_material.tres" id="4_crimson"]
 [ext_resource type="Script" path="res://scripts/combatant_visual.gd" id="99_visual"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_body"]
@@ -27,6 +27,12 @@ shape = SubResource("CapsuleShape_body")
 [node name="Visual" type="Node3D" parent="."]
 script = ExtResource("99_visual")
 material = ExtResource("4_crimson")
+vest_color = Color(0.95, 0.45, 0.1, 1)
+skin_color = Color(0.7, 0.55, 0.45, 1)
+pants_color = Color(0.14, 0.15, 0.17, 1)
+accent_color = Color(0.92, 0.88, 0.2, 1)
+bare_arms = true
+hat = true
 build_scale = 1.2
 telegraph = true
 
