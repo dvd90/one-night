@@ -25,6 +25,11 @@ var _buffer_left: int = 0
 
 
 func _ready() -> void:
+	# Bought upgrades apply to a private copy so the shared .tres stays clean.
+	var save := SaveManager.load_game()
+	data = data.duplicate()
+	data.max_health += Upgrades.health_bonus(save)
+	damage_scale = Upgrades.damage_scale(save)
 	super()
 	add_to_group("player")
 	add_to_group("heroes")

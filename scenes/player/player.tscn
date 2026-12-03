@@ -61,6 +61,7 @@ shape = SubResource("CapsuleShape_hurtbox")
 
 [node name="CameraRig" type="Node3D" parent="."]
 top_level = true
+physics_interpolation_mode = 2
 script = ExtResource("8_rig")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
