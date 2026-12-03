@@ -151,11 +151,16 @@ func _tick_hitstun(delta: float) -> void:
 # -- Actions -----------------------------------------------------------------
 
 
-func try_attack(move: MoveData) -> bool:
+## True when a new attack may start this tick (idle, or inside the current
+## move's cancel window).
+func can_attack() -> bool:
 	if state == State.ATTACK:
-		if not CombatMath.can_cancel_on_tick(current_move, attack_tick):
-			return false
-	elif state in [State.DODGE, State.HITSTUN, State.DOWN]:
+		return CombatMath.can_cancel_on_tick(current_move, attack_tick)
+	return state not in [State.DODGE, State.HITSTUN, State.DOWN]
+
+
+func try_attack(move: MoveData) -> bool:
+	if not can_attack():
 		return false
 	current_move = move
 	attack_tick = 0
