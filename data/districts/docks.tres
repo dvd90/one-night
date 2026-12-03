@@ -8,6 +8,7 @@ script = ExtResource("1_script")
 district_name = &"docks"
 display_name = "THE DOCKS"
 wave_fodder = Array[int]([3, 4, 5, 6])
+zone_waves = Array[int]([1, 2, 1])
 wave_bruisers = Array[int]([0, 0, 1, 2])
 boss_extra_fodder = 2
 heal_every_wave = true

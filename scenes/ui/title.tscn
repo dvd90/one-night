@@ -18,10 +18,10 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -160.0
+offset_top = -175.0
 offset_right = 150.0
-offset_bottom = 160.0
-theme_override_constants/separation = 10
+offset_bottom = 175.0
+theme_override_constants/separation = 4
 
 [node name="GameTitle" type="Label" parent="Rows"]
 layout_mode = 2

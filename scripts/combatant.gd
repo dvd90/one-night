@@ -19,6 +19,8 @@ enum State { IDLE, MOVE, ATTACK, BLOCK, DODGE, HITSTUN, DOWN }
 var state: State = State.IDLE
 var health: float = 100.0
 var facing: Vector3 = Vector3.FORWARD
+## Multiplier on all outgoing damage (player upgrades raise it).
+var damage_scale: float = 1.0
 
 # Attack bookkeeping (ticks counted from move start).
 var current_move: MoveData = null
@@ -193,7 +195,7 @@ func take_hit(attacker: Combatant, move: MoveData) -> void:
 
 	var to_attacker := attacker.global_position - global_position
 	var blocked := state == State.BLOCK and CombatMath.is_frontal(facing, to_attacker)
-	var raw_damage := move.damage + attacker.weapon_damage_bonus()
+	var raw_damage := (move.damage + attacker.weapon_damage_bonus()) * attacker.damage_scale
 	var damage := CombatMath.damage_after_block(raw_damage, blocked, move.guard_break)
 	attacker.spend_weapon_hit()
 

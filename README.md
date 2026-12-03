@@ -17,10 +17,12 @@ and shipped **native-first**: Steam + Android/iOS, with a Web/itch.io demo.
 > → Branch: `gh-pages` / `/ (root)` → Save.** The URL above goes live a minute later.
 
 Current state: **District 1 — The Docks**, playable start to finish: title screen →
-4 escalating waves of Wharf Rats (+ armored bruisers) with your crew ally at your
-side → the **Wharf Rat King** (two-phase boss) → victory. Weapon and health
-pickups, flash currency banked across runs, pause menu with PS1/screenshake
-toggles, lose/retry flow.
+fight through three zones (the yard, the container alley, the pier) with your crew
+ally at your side, 4 escalating waves of Wharf Rats and armored bruisers → the
+**Wharf Rat King** (two-phase boss) on the pier → victory. Weapon and health
+pickups, flash currency banked across runs and spent on upgrades at the title,
+synthesized placeholder sound, pause menu with PS1/screenshake toggles, lose/retry
+flow.
 
 | Action | Keyboard | Mouse | Gamepad | Touch |
 |---|---|---|---|---|

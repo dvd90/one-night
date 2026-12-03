@@ -1,8 +1,12 @@
 extends Control
-## Title screen: play, PS1/screenshake toggles, banked flash, quit (desktop).
+## Title screen: play, spend banked flash on upgrades, PS1/screenshake toggles,
+## quit (desktop).
 
 const ARENA_SCENE := "res://scenes/districts/docks_arena.tscn"
 
+var _upgrade_buttons: Array[Button] = []
+
+@onready var rows: VBoxContainer = $Rows
 @onready var play_button: Button = $Rows/PlayButton
 @onready var quit_button: Button = $Rows/QuitButton
 @onready var flash_label: Label = $Rows/FlashLabel
@@ -16,7 +20,8 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_play)
 	quit_button.pressed.connect(_on_quit)
 	quit_button.visible = not OS.has_feature("web")
-	flash_label.text = "FLASH BANKED: %d" % int(SaveManager.load_game()["flash"])
+	_build_upgrade_buttons()
+	_refresh_shop()
 	snap_toggle.button_pressed = bool(Config.get_setting(&"ps1/vertex_snap"))
 	affine_toggle.button_pressed = bool(Config.get_setting(&"ps1/affine_mapping"))
 	shake_toggle.button_pressed = bool(Config.get_setting(&"camera/screenshake"))
@@ -41,3 +46,39 @@ func _on_play() -> void:
 
 func _on_quit() -> void:
 	get_tree().quit()
+
+
+func _build_upgrade_buttons() -> void:
+	for upgrade: UpgradeData in Upgrades.ALL:
+		var button := Button.new()
+		button.pressed.connect(_on_buy.bind(upgrade))
+		rows.add_child(button)
+		rows.move_child(button, play_button.get_index() + 1 + _upgrade_buttons.size())
+		_upgrade_buttons.append(button)
+
+
+func _refresh_shop() -> void:
+	var save := SaveManager.load_game()
+	var flash := int(save["flash"])
+	flash_label.text = "FLASH BANKED: %d" % flash
+	for i: int in Upgrades.ALL.size():
+		var upgrade := Upgrades.ALL[i]
+		var owned := Upgrades.level(save, upgrade)
+		var button := _upgrade_buttons[i]
+		if owned >= upgrade.max_level:
+			button.text = "%s  MAX" % upgrade.display_name
+			button.disabled = true
+		else:
+			var price := Upgrades.cost(upgrade, owned)
+			button.text = "%s  %d/%d  BUY %d" % [
+				upgrade.display_name, owned, upgrade.max_level, price
+			]
+			button.disabled = flash < price
+
+
+func _on_buy(upgrade: UpgradeData) -> void:
+	var save := SaveManager.load_game()
+	if Upgrades.try_buy(save, upgrade):
+		SaveManager.save_game(save)
+	_refresh_shop()
+	play_button.grab_focus()

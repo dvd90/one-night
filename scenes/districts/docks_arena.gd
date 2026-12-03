@@ -1,11 +1,10 @@
 extends Node3D
-## The Docks district (vertical slice): DistrictData-driven waves → bruisers
-## → gang leader, with pickups, flash rewards, crew revive, and win/lose flow.
-## All spawning/timing runs on the 60 Hz tick.
+## The Docks district: three fight zones (yard, container alley, pier) run
+## from DistrictData. Clear a zone's waves and its gate opens; walk north to
+## start the next. The gang leader waits on the pier. All spawning and timing
+## runs on the 60 Hz tick.
 
-const HIT_SPARK_SCENE := preload("res://scenes/vfx/hit_spark.tscn")
-const SPARK_POOL_SIZE := 8
-## Ticks of breather between cleared wave and the next one.
+## Ticks of breather between a cleared wave and the next one.
 const WAVE_DELAY_TICKS := 120
 const BOSS_TITLE := "WHARF RAT KING"
 
@@ -19,37 +18,37 @@ const BOSS_TITLE := "WHARF RAT KING"
 var wave: int = 0
 var flash_earned: int = 0
 
+var _zone: int = 0
+var _zone_waves_left: int = 0
+var _awaiting_entry: bool = false
 var _alive: int = 0
 var _next_wave_countdown: int = -1
 var _boss_spawned: bool = false
 var _game_over: bool = false
-var _sparks: Array[CPUParticles3D] = []
-var _next_spark: int = 0
 var _pickup_cycle: int = 0
 
 @onready var player: Combatant = $Player
 @onready var ally: Combatant = $Ally
 @onready var hud: CanvasLayer = $HUD
 @onready var end_screen: CanvasLayer = $EndScreen
-@onready var spawn_points: Array[Node] = $SpawnPoints.get_children()
+@onready var layout: DocksLayout = $Layout
 
 
 func _ready() -> void:
+	assert(district.zone_waves.size() == layout.zone_count(), "zone_waves must match the layout")
 	hud.bind_player(player)
 	hud.set_flash(0)
 	player.downed.connect(_on_player_downed)
-	EventBus.hit_landed.connect(_on_hit_landed)
 	EventBus.crew_command_changed.emit(&"mob")
-	for i: int in SPARK_POOL_SIZE:
-		var spark: CPUParticles3D = HIT_SPARK_SCENE.instantiate()
-		add_child(spark)
-		_sparks.append(spark)
+	_zone_waves_left = district.zone_waves[0]
 	_spawn_wave()
 
 
 func _physics_process(_delta: float) -> void:
 	if _game_over:
 		return
+	if _awaiting_entry and player.global_position.z < layout.zone_enter_z(_zone + 1):
+		_enter_next_zone()
 	if _next_wave_countdown > 0:
 		_next_wave_countdown -= 1
 		if _next_wave_countdown == 0:
@@ -60,6 +59,16 @@ func _total_waves() -> int:
 	return district.wave_fodder.size()
 
 
+func _enter_next_zone() -> void:
+	_awaiting_entry = false
+	_zone += 1
+	_zone_waves_left = district.zone_waves[_zone]
+	# Bring the crew along rather than trusting steering through the gate.
+	if ally.state != Combatant.State.DOWN:
+		ally.global_position = player.global_position + Vector3(1.5, 0.0, 2.0)
+	_spawn_wave()
+
+
 func _spawn_wave() -> void:
 	wave += 1
 	hud.set_wave(wave, _total_waves())
@@ -67,6 +76,7 @@ func _spawn_wave() -> void:
 	if wave > _total_waves():
 		_spawn_boss_wave()
 		return
+	_zone_waves_left -= 1
 	var fodder_count: int = district.wave_fodder[wave - 1]
 	var bruiser_count: int = 0
 	if wave - 1 < district.wave_bruisers.size():
@@ -85,7 +95,7 @@ func _spawn_boss_wave() -> void:
 	_boss_spawned = true
 	hud.show_message("THE KING IS HERE")
 	var boss: Combatant = boss_scene.instantiate()
-	boss.position = _spawn_position(0, 1) + Vector3(0, 0, 4)
+	boss.position = DocksLayout.BOSS_SPAWN
 	# Order matters: award the boss's flash before _on_boss_downed banks it.
 	boss.downed.connect(_on_enemy_downed.bind(boss))
 	boss.downed.connect(_on_boss_downed)
@@ -105,18 +115,17 @@ func _spawn_enemy(scene: PackedScene, index: int, count: int) -> void:
 
 
 func _spawn_position(index: int, count: int) -> Vector3:
-	var point: Node3D = spawn_points[index % spawn_points.size()]
 	# Deterministic ring offset so stacked spawns don't overlap.
 	var angle := TAU * float(index) / float(maxi(count, 1))
-	return point.position + Vector3(1.2, 0.0, 0.0).rotated(Vector3.UP, angle)
+	return layout.zone_spawn(_zone, index) + Vector3(1.2, 0.0, 0.0).rotated(Vector3.UP, angle)
 
 
 func _spawn_pickup(scene: PackedScene) -> void:
 	var pickup: Node3D = scene.instantiate()
-	# Rotate through arena-center-ish drop spots, deterministically.
+	# Rotate through drop spots around the zone's middle, deterministically.
 	_pickup_cycle += 1
 	var angle := TAU * float(_pickup_cycle % 6) / 6.0
-	pickup.position = Vector3(5.0, 0.4, 0.0).rotated(Vector3.UP, angle)
+	pickup.position = layout.zone_center(_zone) + Vector3(4.0, 0.4, 0.0).rotated(Vector3.UP, angle)
 	add_child(pickup)
 
 
@@ -132,11 +141,17 @@ func _on_enemy_downed(enemy: Combatant) -> void:
 
 
 func _on_wave_cleared() -> void:
-	hud.show_message("WAVE CLEAR")
 	ally.revive(0.6)
 	if district.heal_every_wave:
 		_spawn_pickup(health_pickup_scene)
-	_next_wave_countdown = WAVE_DELAY_TICKS
+	var last_zone := _zone == layout.zone_count() - 1
+	if _zone_waves_left > 0 or last_zone:
+		hud.show_message("WAVE CLEAR")
+		_next_wave_countdown = WAVE_DELAY_TICKS
+		return
+	layout.open_gate(_zone)
+	hud.show_message("GO NORTH: %s" % layout.zone_name(_zone + 1))
+	_awaiting_entry = true
 
 
 func _on_boss_downed() -> void:
@@ -156,7 +171,7 @@ func _on_player_downed() -> void:
 	end_screen.show_defeat(flash_earned)
 
 
-## Earned flash persists win or lose — the night goes on (M5 economy stub).
+## Earned flash persists win or lose; it is spent on upgrades at the title.
 func _bank_flash() -> void:
 	var save := SaveManager.load_game()
 	save["flash"] = int(save["flash"]) + flash_earned
@@ -165,12 +180,3 @@ func _bank_flash() -> void:
 
 func _emit_intensity() -> void:
 	EventBus.combat_intensity_changed.emit(clampf(float(_alive) / 8.0, 0.0, 1.0))
-
-
-func _on_hit_landed(_attacker: Node, target: Node, damage: float) -> void:
-	if damage <= 0.0 or target is not Node3D:
-		return
-	var spark := _sparks[_next_spark]
-	_next_spark = (_next_spark + 1) % _sparks.size()
-	spark.global_position = (target as Node3D).global_position + Vector3.UP * 1.1
-	spark.restart()

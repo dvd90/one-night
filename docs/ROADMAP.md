@@ -71,8 +71,8 @@ keyboard/gamepad *and* touch.
 - [x] `[SCRIPT]` Camera rig logic (spring arm follow, soft lag, auto-yaw, hit
       shake) 🎚 (`scenes/player/camera_rig.gd`).
 - [~] `[SCENE]` Placeholder hero `.glb` + `AnimationTree` (idle/run blend).
-      *(primitive-mesh hero for now; a real .glb + AnimationTree needs art — deferred
-      to the M4 art pass)*
+      *(box-limb rig posed in code by `scripts/combatant_visual.gd` for every
+      combatant; a real .glb + AnimationTree needs art)*
 - [x] `[SCRIPT]` `[SCENE]` Touch controls: virtual joystick + action buttons,
       scalable/repositionable ⛏ (custom Controls in `scenes/ui/touch_*.gd`, self-drawn,
       export-tunable radius/size; shown only on touch devices).
@@ -128,6 +128,11 @@ telegraphs; combat math covered by tests.
 - [ ] You *want* to keep fighting with no story or art yet.
 - [ ] It feels good on a real phone via touch.
 
+> **Gate note (2026-12-03):** first real playtest, on desktop, after the limb rig,
+> synthesized sound and input buffering landed. David's verdict: "feels okay",
+> continue. Boxes stay unticked: that is a soft pass, not the clear yes this gate
+> asks for, and the phone test has not happened. Revisit feel before M6.
+
 If **no**: iterate combat (tick data, feedback, camera, controls) and re-test. **Do
 not advance to M3+ content, world, or story until this is a clear yes.** Pivots are
 cheap here, expensive later.
@@ -165,8 +170,9 @@ cheap here, expensive later.
 - [x] `[SCRIPT]` `DistrictData` Resource (wave composition, boss support, pickup
       cadence — `data/districts/docks.tres`) 🎚.
 - [~] `[SCENE]` Build Docks greybox → art pass (low-poly, atlas, fog, PS1 grade).
-      *(greybox arena with crates/walls/fog exists; the real explorable layout + art
-      pass still to do)*
+      *(three-zone greybox: yard → container alley → pier, gated by wave clears;
+      zones north of the yard are built in code by `docks_layout.gd`. Art pass and
+      an authored scene still to do)*
 - [ ] `[EDITOR]` `[SCENE]` `NavigationRegion3D` + bake navmesh; `NavigationAgent3D`
       on AI. *(seek+separation steering suffices in the open arena)*
 - [x] `[SCENE]` `[SCRIPT]` Pickups: environmental weapons (bat/pipe) + health
@@ -188,12 +194,13 @@ and tagging — a place, not a box.
 **Goal:** a complete session: title → play the Docks → safehouse → save.
 
 - [~] `[SCRIPT]` Objective/mission system (reach/clear/survive) 🎚. *(the slice's
-      objective — clear waves, beat the leader — is hardwired in the arena;
+      objective — clear each zone, walk north, beat the leader — is hardwired in the arena;
       generalize into ObjectiveData when district 2 exists)*
-- [ ] `[SCRIPT]` Progression: upgrades (health, combo enders, dodge, command,
-      weapon prof) 🎚.
-- [~] `[SCRIPT]` Economy: flash earn/spend at the safehouse 🎚. *(earn + bank across
-      runs done; safehouse spend screen pending)*
+- [~] `[SCRIPT]` Progression: upgrades (health, combo enders, dodge, command,
+      weapon prof) 🎚. *(two shipped: max health, damage. Rest pending.)*
+- [x] `[SCRIPT]` Economy: flash earn/spend 🎚. *(earn + bank across runs; spend on
+      upgrades from the title screen via `UpgradeData` + `scripts/upgrades.gd`. A
+      separate safehouse scene waits for district 2.)*
 - [x] `[SCRIPT]` `SaveManager`: `user://` JSON, versioned schema + migration (tested).
 - [~] `[SCENE]` `[SCRIPT]` UI: title, pause, settings (PS1 toggles + input remap),
       HUD, safehouse upgrade screen (Control + Theme). *(title/pause/HUD/end-screen
@@ -211,6 +218,10 @@ finish, upgrade, save, and resume.
 
 ## M6 — Audio, juice & vertical-slice polish
 **Goal:** the Docks feels like a *product*.
+
+> **Audio note (2026-12-03):** placeholder audio exists, all synthesized in code
+> (`scripts/synth.gd`, `autoload/sfx.gd`, `autoload/music_director.gd`). The tasks
+> below replace it with real assets.
 
 - [ ] `[EDITOR]` Audio bus layout (Master/Music/SFX/UI).
 - [ ] `[SCRIPT]` `[EDITOR]` `MusicDirector` with `AudioStreamInteractive`: base +

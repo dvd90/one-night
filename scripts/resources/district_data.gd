@@ -7,6 +7,9 @@ extends Resource
 @export var display_name: String = "THE DOCKS"
 ## Fodder count per wave; the boss wave comes after the last entry.
 @export var wave_fodder: Array[int] = [3, 4, 5, 6]
+## How many of those waves are fought in each zone, south to north. Must sum
+## to wave_fodder.size(); the boss follows the last zone's waves.
+@export var zone_waves: Array[int] = [1, 2, 1]
 ## Bruiser count per wave (same indexing as wave_fodder).
 @export var wave_bruisers: Array[int] = [0, 0, 1, 2]
 ## Fodder that accompany the boss.

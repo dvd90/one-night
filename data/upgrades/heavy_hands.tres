@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_script"]
+
+[resource]
+resource_name = "heavy_hands"
+script = ExtResource("1_script")
+id = &"heavy_hands"
+display_name = "HEAVY HANDS"
+base_cost = 50
+max_level = 3
+health_per_level = 0.0
+damage_per_level = 0.1

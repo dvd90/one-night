@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/districts/docks_arena.gd" id="1_arena"]
 [ext_resource type="Environment" path="res://data/environments/docks_env.tres" id="2_env"]
@@ -18,6 +18,8 @@
 [ext_resource type="Material" path="res://assets/materials/ps1_container_rust_material.tres" id="16_rust"]
 [ext_resource type="Material" path="res://assets/materials/ps1_container_teal_material.tres" id="17_teal"]
 [ext_resource type="Material" path="res://assets/materials/ps1_crate_material.tres" id="18_crate"]
+[ext_resource type="Script" path="res://scenes/districts/docks_layout.gd" id="90_layout"]
+[ext_resource type="Script" path="res://scenes/vfx/hit_sparks.gd" id="91_sparks"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ground"]
 material = ExtResource("3_asphalt")
@@ -107,14 +109,6 @@ mesh = SubResource("BoxMesh_ground")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
 shape = SubResource("BoxShape_ground")
 
-[node name="WallNorth" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -21.5)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
-shape = SubResource("BoxShape_wall")
-
 [node name="WallSouth" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 21.5)
 collision_layer = 1
@@ -140,61 +134,6 @@ collision_mask = 0
 shape = SubResource("BoxShape_wall")
 
 [node name="Containers" type="Node3D" parent="."]
-
-[node name="ContainerN1" type="StaticBody3D" parent="Containers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.3, -19.8)
-collision_layer = 1
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Containers/ContainerN1"]
-mesh = SubResource("BoxMesh_container_rust")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/ContainerN1"]
-shape = SubResource("BoxShape_container")
-
-[node name="ContainerN1Stack" type="StaticBody3D" parent="Containers"]
-transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, -12.7, 3.9, -19.7)
-collision_layer = 1
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Containers/ContainerN1Stack"]
-mesh = SubResource("BoxMesh_container_teal")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/ContainerN1Stack"]
-shape = SubResource("BoxShape_container")
-
-[node name="ContainerN2" type="StaticBody3D" parent="Containers"]
-transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -4.5, 1.3, -19.8)
-collision_layer = 1
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Containers/ContainerN2"]
-mesh = SubResource("BoxMesh_container_teal")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/ContainerN2"]
-shape = SubResource("BoxShape_container")
-
-[node name="ContainerN3" type="StaticBody3D" parent="Containers"]
-transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, 4, 1.3, -19.8)
-collision_layer = 1
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Containers/ContainerN3"]
-mesh = SubResource("BoxMesh_container_rust")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/ContainerN3"]
-shape = SubResource("BoxShape_container")
-
-[node name="ContainerN4" type="StaticBody3D" parent="Containers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.3, -19.8)
-collision_layer = 1
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Containers/ContainerN4"]
-mesh = SubResource("BoxMesh_container_teal")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/ContainerN4"]
-shape = SubResource("BoxShape_container")
 
 [node name="ContainerS1" type="StaticBody3D" parent="Containers"]
 transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, -10, 1.3, 19.8)
@@ -494,19 +433,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
 [node name="Ally" parent="." instance=ExtResource("13_ally")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.1, 9)
 
-[node name="SpawnPoints" type="Node3D" parent="."]
+[node name="Layout" type="Node3D" parent="."]
+script = ExtResource("90_layout")
 
-[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -9)
-
-[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -9)
-
-[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, 9)
-
-[node name="Spawn4" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, 9)
+[node name="HitSparks" type="Node3D" parent="."]
+script = ExtResource("91_sparks")
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
 
