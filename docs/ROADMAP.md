@@ -71,8 +71,7 @@ keyboard/gamepad *and* touch.
 - [x] `[SCRIPT]` Camera rig logic (spring arm follow, soft lag, auto-yaw, hit
       shake) 🎚 (`scenes/player/camera_rig.gd`).
 - [~] `[SCENE]` Placeholder hero `.glb` + `AnimationTree` (idle/run blend).
-      *(low-poly tube rig with gang outfits, posed in code by `scripts/combatant_visual.gd` for every
-      combatant; a real .glb + AnimationTree needs art)*
+      *(rigged CC0 mannequin, `assets/characters/mannequin.glb` from Quaternius's Universal Animation Library, with idle, jog, punch, hit, roll and knockdown clips driven from state by `scripts/combatant_visual.gd` and dressed by `shaders/character.gdshader`. No AnimationTree, no faces or modelled clothes yet)*
 - [x] `[SCRIPT]` `[SCENE]` Touch controls: virtual joystick + action buttons,
       scalable/repositionable ⛏ (custom Controls in `scenes/ui/touch_*.gd`, self-drawn,
       export-tunable radius/size; shown only on touch devices).
