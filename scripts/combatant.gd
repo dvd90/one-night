@@ -162,6 +162,7 @@ func try_attack(move: MoveData) -> bool:
 	_hit_this_swing.clear()
 	hitbox.monitoring = false
 	state = State.ATTACK
+	EventBus.attack_started.emit(self, move)
 	return true
 
 
@@ -299,6 +300,7 @@ func _enter_down_state() -> void:
 	velocity = Vector3.ZERO
 	hurtbox.set_deferred("monitorable", false)
 	downed.emit()
+	EventBus.combatant_downed.emit(self)
 
 
 func _apply_gravity(delta: float) -> void:

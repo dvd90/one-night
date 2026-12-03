@@ -24,6 +24,14 @@ signal hit_landed(attacker: Node, target: Node, damage: float)
 @warning_ignore("unused_signal")
 signal enemy_downed(enemy: Node)
 
+## A combatant committed to a move (SFX whoosh, future animation hooks).
+@warning_ignore("unused_signal")
+signal attack_started(attacker: Node, move: MoveData)
+
+## Any combatant (hero or enemy) was KO'd.
+@warning_ignore("unused_signal")
+signal combatant_downed(who: Node)
+
 ## Normalized 0..1 combat intensity; drives MusicDirector and heat later.
 @warning_ignore("unused_signal")
 signal combat_intensity_changed(intensity: float)

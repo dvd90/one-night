@@ -23,6 +23,7 @@ EventBus="*res://autoload/event_bus.gd"
 Config="*res://autoload/config.gd"
 SaveManager="*res://autoload/save_manager.gd"
 MusicDirector="*res://autoload/music_director.gd"
+Sfx="*res://autoload/sfx.gd"
 Game="*res://autoload/game.gd"
 
 [debug]
