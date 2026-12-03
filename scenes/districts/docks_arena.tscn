@@ -20,6 +20,7 @@
 [ext_resource type="Material" path="res://assets/materials/ps1_crate_material.tres" id="18_crate"]
 [ext_resource type="Script" path="res://scenes/districts/docks_layout.gd" id="90_layout"]
 [ext_resource type="Script" path="res://scenes/vfx/hit_sparks.gd" id="91_sparks"]
+[ext_resource type="Script" path="res://scenes/vfx/post_fx.gd" id="92_post"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ground"]
 material = ExtResource("3_asphalt")
@@ -373,8 +374,9 @@ mesh = SubResource("BoxMesh_lamphead")
 [node name="Light" type="OmniLight3D" parent="Lamps/LampNW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
 light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 12.0
+light_energy = 8.0
+omni_range = 16.0
+omni_attenuation = 0.5
 
 [node name="LampNE" type="Node3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
@@ -390,8 +392,9 @@ mesh = SubResource("BoxMesh_lamphead")
 [node name="Light" type="OmniLight3D" parent="Lamps/LampNE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
 light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 12.0
+light_energy = 8.0
+omni_range = 16.0
+omni_attenuation = 0.5
 
 [node name="LampSW" type="Node3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
@@ -407,8 +410,9 @@ mesh = SubResource("BoxMesh_lamphead")
 [node name="Light" type="OmniLight3D" parent="Lamps/LampSW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
 light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 12.0
+light_energy = 8.0
+omni_range = 16.0
+omni_attenuation = 0.5
 
 [node name="LampSE" type="Node3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
@@ -424,8 +428,9 @@ mesh = SubResource("BoxMesh_lamphead")
 [node name="Light" type="OmniLight3D" parent="Lamps/LampSE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
 light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 3.0
-omni_range = 12.0
+light_energy = 8.0
+omni_range = 16.0
+omni_attenuation = 0.5
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
@@ -438,6 +443,10 @@ script = ExtResource("90_layout")
 
 [node name="HitSparks" type="Node3D" parent="."]
 script = ExtResource("91_sparks")
+
+[node name="PostFX" type="CanvasLayer" parent="."]
+layer = 0
+script = ExtResource("92_post")
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
 

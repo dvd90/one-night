@@ -7,7 +7,7 @@
 [ext_resource type="Resource" path="res://data/moves/player_light_2.tres" id="4_l2"]
 [ext_resource type="Resource" path="res://data/moves/player_light_3.tres" id="5_l3"]
 [ext_resource type="Resource" path="res://data/moves/player_heavy.tres" id="6_heavy"]
-[ext_resource type="Material" path="res://assets/materials/ps1_cyan_material.tres" id="7_cyan"]
+[ext_resource type="Material" path="res://assets/materials/ps1_base_material.tres" id="7_cyan"]
 [ext_resource type="Script" path="res://scenes/player/camera_rig.gd" id="8_rig"]
 [ext_resource type="Script" path="res://scripts/combatant_visual.gd" id="99_visual"]
 
@@ -37,6 +37,12 @@ shape = SubResource("CapsuleShape_body")
 [node name="Visual" type="Node3D" parent="."]
 script = ExtResource("99_visual")
 material = ExtResource("7_cyan")
+vest_color = Color(0.45, 0.12, 0.1, 1)
+skin_color = Color(0.78, 0.56, 0.42, 1)
+pants_color = Color(0.2, 0.27, 0.45, 1)
+accent_color = Color(0.95, 0.55, 0.1, 1)
+bare_arms = true
+hat = false
 build_scale = 1.0
 telegraph = false
 

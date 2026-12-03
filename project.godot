@@ -30,16 +30,20 @@ Game="*res://autoload/game.gd"
 
 gdscript/warnings/untyped_declaration=1
 
+[gui]
+
+theme/custom_font="res://assets/fonts/hud_font.tres"
+
 [display]
 
-; PS1 pipeline: render at a small base resolution and upscale with nearest
-; filtering (ARCHITECTURE.md §7). 640x360 sits inside the mobile/web budget
-; (360-432p) and scales integer-cleanly to 720p/1080p/1440p.
+; UI is laid out on a 640x360 canvas and scaled up; 3D renders at the real
+; window resolution with MSAA. (The original PS1 pipeline rendered 3D at
+; 640x360 too: stretch mode "viewport" brings that back.)
 window/size/viewport_width=640
 window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
 [input]
@@ -146,6 +150,7 @@ common/physics_interpolation=true
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
 textures/canvas_textures/default_texture_filter=0
 ; Required by the Web preset's VRAM compression options (for_desktop needs
 ; S3TC/BPTC, for_mobile needs ETC2/ASTC) — the export silently fails without.
