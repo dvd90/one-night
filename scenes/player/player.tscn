@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="9_movedata"]
@@ -9,21 +9,11 @@
 [ext_resource type="Resource" path="res://data/moves/player_heavy.tres" id="6_heavy"]
 [ext_resource type="Material" path="res://assets/materials/ps1_cyan_material.tres" id="7_cyan"]
 [ext_resource type="Script" path="res://scenes/player/camera_rig.gd" id="8_rig"]
+[ext_resource type="Script" path="res://scripts/combatant_visual.gd" id="99_visual"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_body"]
 radius = 0.35
 height = 1.7
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-radial_segments = 8
-rings = 3
-material = ExtResource("7_cyan")
-radius = 0.32
-height = 1.2
-
-[sub_resource type="BoxMesh" id="BoxMesh_head"]
-material = ExtResource("7_cyan")
-size = Vector3(0.38, 0.38, 0.38)
 
 [sub_resource type="BoxShape3D" id="BoxShape_hitbox"]
 size = Vector3(1.0, 1.2, 1.1)
@@ -45,14 +35,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape_body")
 
 [node name="Visual" type="Node3D" parent="."]
-
-[node name="Body" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("CapsuleMesh_body")
-
-[node name="Head" type="MeshInstance3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
-mesh = SubResource("BoxMesh_head")
+script = ExtResource("99_visual")
+material = ExtResource("7_cyan")
+build_scale = 1.0
+telegraph = false
 
 [node name="Hitbox" type="Area3D" parent="."]
 collision_layer = 8

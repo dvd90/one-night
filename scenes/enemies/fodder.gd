@@ -23,9 +23,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DOWN:
 		_down_ticks += 1
-		# Cheap KO read: tip over, then let gravity sink the body once world
-		# collision is off, and free it.
-		rotation.x = move_toward(rotation.x, -PI * 0.5, 4.0 * delta)
+		# The visual tips the body over; here we let gravity sink it once
+		# world collision is off, then free it.
 		if _down_ticks == DESPAWN_TICKS - 60:
 			collision_mask = 0
 		if _down_ticks >= DESPAWN_TICKS:
